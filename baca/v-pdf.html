@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <link rel="shortcut icon" href="images/KPK_Logo.svg">
+  <title>View PDF</title>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <!-- AJAX -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
+  <!-- costume css -->
+  <link rel="stylesheet" type="text/css" href="css/flipbook.style.css">
+  <link rel="stylesheet" type="text/css" href="css/font-awesome.css">
+  <link rel="stylesheet" type="text/css" href="css/footer.css">
+  <!-- Bootstrap Css -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
+
+  <!-- Include JS -->
+  <script src="js/flipbook.min.js"></script>
+
+  <script type="text/javascript">
+
+      $(document).ready(function () {
+          $("#read").flipBook({
+            pdfUrl:'pdf/pdf.pdf',
+            lightBox:true,
+            layout:3,
+            currentPage:{vAlign:"bottom", hAlign:"left"},
+            btnShare : {enabled:false},
+            btnPrint : {
+              hideOnMobile:true
+            },
+            btnDownloadPages : {
+              enabled: true,
+              title: "Download pages",
+              icon: "fa-download",
+              icon2: "file_download",
+              url: "images/pdf.rar",
+              name: "allPages.zip",
+              hideOnMobile:false
+            },
+            btnColor:'rgb(255,120,60)',
+            sideBtnColor:'rgb(255,120,60)',
+            sideBtnSize:60,
+            sideBtnBackground:"rgba(0,0,0,.7)",
+            sideBtnRadius:60,
+            btnSound:{vAlign:"top", hAlign:"left"},
+            btnAutoplay:{vAlign:"top", hAlign:"left"},
+            btnShare : {
+              enabled: true,
+              title: "Share",
+              icon: "fa-share-alt"
+            },
+            facebook : {
+              enabled: true,
+              url: "ismanyan.github.io/Pdf_flipbook.demo.github.io/pdf/pdf.pdf"
+            },
+            google_plus : {
+              enabled: false
+            },
+            email : {
+              enabled: true,
+              url: "https://ismanyan.github.io/Pdf_flipbook.demo.github.io/pdf/pdf.pdf",
+              title: "PDF KPK",
+              description: "Silahkan click link di bawah untuk melihat / mengunduf pdf"
+            },
+            twitter : {
+              enabled: true,
+              url: "https://ismanyan.github.io/Pdf_flipbook.demo.github.io/pdf/pdf.pdf"
+            },
+            pinterest : {
+            enabled: true,
+            url: "https://ismanyan.github.io/Pdf_flipbook.demo.github.io/pdf/pdf.pdf"
+            }
+        });
+      })
+  </script>
+
+  <style>
+    /* === BACKGROUND MOTIF KAYU ELEGAN === */
+    html, body {
+      min-height: 100%;
+    }
+    body {
+      background-color: #3b2314;
+      background-image:
+        repeating-linear-gradient(
+          92deg,
+          rgba(0, 0, 0, 0.10) 0px,
+          rgba(0, 0, 0, 0.10) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          88deg,
+          rgba(255, 220, 160, 0.05) 0px,
+          rgba(255, 220, 160, 0.05) 1px,
+          transparent 1px,
+          transparent 9px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.15) 0px,
+          rgba(0, 0, 0, 0.15) 40px,
+          rgba(255, 255, 255, 0.03) 60px,
+          rgba(0, 0, 0, 0.15) 90px
+        ),
+        linear-gradient(135deg, #6b3f1d 0%, #8a5a2b 20%, #4a2a12 45%, #7a4a22 70%, #3b2314 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      background-repeat: repeat, repeat, repeat, no-repeat;
+      color: #2b1a0d;
+    }
+
+    /* === HEADER KACA BLUR ORANGE === */
+    .navbar-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 140, 60, 0.35) 0%,
+        rgba(255, 120, 60, 0.22) 50%,
+        rgba(255, 90, 30, 0.30) 100%
+      );
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 190, 120, 0.55);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.30);
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    /* Efek hover lembut pada logo */
+    .navbar-glass .navbar-brand img {
+      transition: transform .25s ease;
+    }
+    .navbar-glass .navbar-brand:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Card info transparan (tanpa background putih) */
+    #info .card {
+      background-color: transparent;
+      border: none;
+      box-shadow: none !important;
+    }
+
+    /* === TOMBOL SIMETRIS (CENTER, SEJAJAR, LEBAR SAMA) === */
+    #info .button {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+    #info .button .btn {
+      min-width: 180px;
+      padding: 10px 22px;
+      font-weight: 600;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    /* di layar kecil tetap simetris (lebar penuh sama) */
+    @media (max-width: 575.98px) {
+      #info .button {
+        width: 100%;
+        gap: 10px;
+      }
+      #info .button .btn {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+    }
+  </style>
+
+  </head>
+
+  <body>
+
+  <!-- Navbar (Kaca Orange Blur) -->
+  <nav class="navbar navbar-expand-lg navbar-light navbar-glass fixed-top">
+    <a class="navbar-brand" href="index.html">
+      <img src="images/logo.png" alt="KPK LOGO" width="150">
+    </a>
+  </nav>
+  <!-- End Of Navbar -->
+
+  <br><br><br><br><br>
+
+  <!-- PDF ACTION (Cover + Tombol Simetris) -->
+  <section class="info" id="info">
+    <div class="container">
+      <div class="card">
+        <div class="row justify-content-center align-items-center text-center">
+          <div class="col-md-4 col-sm-6 col-8 mb-3 mb-md-0">
+            <img src="images/book2/1.jpg" class="w-100 book-1">
+          </div>
+          <div class="col-md-6">
+            <div class="button">
+              <a id="read" class="btn btn-primary text-white">Baca PDF <i class="fas fa-book-reader fa-lg"></i></a>
+              <a href="pdf/pdf.pdf" class="btn btn-primary text-white" download>Unduh PDF <i class="fas fa-download fa-lg"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- END OF PDF ACTION -->
+
+  <!-- Footer (Hanya Hak Cipta) -->
+  <section id="footer" class="footer mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center text-white py-3">
+          <p class="h6 mb-0">Hak Cipta © 2017 Komisi Pemberantasan Korupsi. Semua Hak Dilindungi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Of Footer -->
+
+  <!-- Optional JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js" integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh" crossorigin="anonymous"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js" integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ" crossorigin="anonymous"></script>
+
+  </body>
+
+</html>
