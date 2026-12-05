@@ -1,0 +1,882 @@
+.flipbook-overlay {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: url('../images/overlay_lightbox.png') repeat;
+    z-index: 2147483646 !important;
+}
+
+.flipbook-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    text-shadow: none;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    background: #ffffff;
+    /*background: url('../images/overlay_lightbox.png') repeat;*/
+}
+
+.flipbook-lightbox-thumb-overlay {
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.2);
+    -webkit-transition: all .2s ease-out;
+    -moz-transition: all .2s ease-out;
+    -o-transition: all .2s ease-out;
+    transition: all .2s ease-out;
+}
+
+.flipbook-lightbox-thumb-overlay:hover {
+    opacity: 1;
+}
+
+.flipbook-lightbox-thumb-icon {
+    position: relative;
+    margin-left: -50%;
+    margin-top: -50%;
+    color: #555;
+    display: none;
+}
+
+.flipbook-lightbox-thumb-icon-holder {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+}
+
+.flipbook-wrapper-transparent {
+    width: 100%;
+    height: 100%;
+    background: none;
+}
+
+.flipbook-main-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    direction: ltr !important;
+}
+
+.flipbook-bookLayer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.flipbook-zoomLayer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0px;
+    overflow: hidden;
+    opacity: .7;
+    /*opacity: .5;*/
+    /*ointer-events:none;*/
+}
+
+.flipbook-zoomLayer-inside {
+    display: block;
+    position: relative;
+    background-image: url("../grid.jpg");
+    background-size: contain;
+    text-align: center;
+}
+
+.flipbook-zoomLayer-inside .flipbook-carousel-page {
+    float: left;
+}
+
+.flipbook-center-container {
+    transform: translateZ(0px);
+    -webkit-transform: translateZ(0px);
+    -backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+}
+
+.flipbook-center-container-wrapper {}
+
+.flipbook-center-wrapper {}
+
+.flipbook-book {
+    display: block;
+    position: relative;
+}
+
+.flipbook-page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: translateZ(0px);
+    /*-webkit-transform:translateZ(0px);*/
+    will-change: transform;
+}
+
+.flipbook-page3 {
+    position: absolute;
+    background: #eee;
+    /* overflow: hidden; */
+    /*transform: translateZ(0px);*/
+    /*-webkit-transform:translateZ(0px);*/
+    /*will-change: transform;*/
+}
+
+.flipbook-page3-html {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    /* transform-origin:0 0; */
+    /* -webkit-transform-origin:0 0; */
+    transform:translateZ(0);
+    /* -webkit-transform:translateZ(0); */
+    /* float:  left; */
+    /* z-index: 9999999999; */
+}
+
+.flipbook-page3-image {
+    /*overflow: hidden;*/
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform: translateZ(0);
+    /* -webkit-transform: translateZ(0); */
+}
+
+.flipbook-page3 img {
+    /*transform-origin:0 0;
+    -webkit-transform-origin:0 0;
+    transform:translateZ(0);
+    -webkit-transform:translateZ(0);*/
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width:  100%;
+    height: 100%;
+    margin: auto;
+    position: absolute;
+    transform-origin: 0 0;
+    -webkit-transform-origin: 0 0;
+    /* transform:translateZ(0); */
+    /* -webkit-transform:translateZ(0); */
+    float: left;
+    user-select: none;
+    pointer-events: none;
+}
+
+.flipbook-page3 canvas {
+    /* position:absolute; */
+    /* width: 100%; */
+    /* height: 100%; */
+    /* top: 0; */
+    /* left: 0; */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    /* float: left; */
+}
+
+.flipbook-page3-shadow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    -webkit-transform-origin: 0 0;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    /*background:rgba(0,0,0,.6);*/
+    background: #000;
+    opacity: 0;
+    pointer-events: none;
+    /*opacity:.5;*/
+}
+
+.flipbook-page3-front {
+    transform-origin: 0 50%;
+    -webkit-transform-origin: 0 50%;
+   /* transform: translateZ(0);
+    -webkit-transform: translateZ(0);*/
+}
+
+.flipbook-page3-back {
+    transform-origin: 100% 50%;
+    -webkit-transform-origin: 100% 50%;
+    /*transform: translateZ(0);
+    -webkit-transform: translateZ(0);*/
+    z-index: 999999 !important;
+}
+
+.flipbook-book3 {
+    display: block;
+    position: relative;
+    /*background: #F00;*/
+}
+
+.flipbook-center-container3 {
+    position: relative;
+    /* height:100%; */
+    perspective: 4000px;
+    -webkit-perspective: 4000px;
+    transform: translateZ(0px);
+    /*-webkit-transform:translateZ(0px);*/
+    will-change: transform;
+    border: none;
+    /* background: none; */
+    /* color:  #000; */
+    /* opacity: .1; */
+    /* box-shadow:  none; */
+    /* overflow:  hidden; */
+}
+
+.flipbook-page-face {
+    position: absolute;
+    background-color: #DDD;
+    transform: translateZ(0px);
+    -webkit-transform: translateZ(0px);
+    -backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+}
+
+.flipbook-page-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, .9);
+    pointer-events: none !important;
+    z-index: 10;
+}
+
+.flipbook-page-htmlContent {
+    position: absolute;
+    /* float:  left; */
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    z-index: 50;
+    transform: translateZ(0px);
+    /* -webkit-transform:translateZ(0px); */
+    -backface-visibility: hidden;
+    /* -webkit-backface-visibility: hidden; */
+    /* transform-style: preserve-3d; */
+    /* -webkit-transform-style: preserve-3d; */
+}
+
+.flipbook-book canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    height: 100%;
+    transform: translateZ(0px);
+    -webkit-transform: translateZ(0px);
+    -backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+}
+
+.flipbook-page img {
+    width: 100%;
+    height: 100%;
+    transform: translateZ(0px);
+    -webkit-transform: translateZ(0px);
+    -backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+}
+
+.flipbook-opacity0 {
+    opacity: 0;
+}
+
+.flipbook-opacity1 {
+    opacity: 1;
+}
+
+.flipbook-arrow-wrapper {
+    opacity: .85;
+    transition: opacity .3s;
+}
+
+.flipbook-arrow-wrapper:hover {
+    opacity: 1;
+}
+
+.flipbook-left-arrow {
+    display: block !important;
+    position: absolute !important;
+    top: 50%;
+    margin-top: -20px;
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    /* font-size: 32px !important; */
+    /* line-height: 40px !important; */
+    -webkit-font-smoothing: antialiased;
+    text-align: center;
+    cursor: pointer;
+    width: 40px;
+    /* height: 40px; */
+    -webkit-border-radius: 0;
+    border-radius: 0;
+}
+
+.flipbook-right-arrow {
+    display: block !important;
+    position: absolute !important;
+    top: 50%;
+    speak: none;
+    right: 0;
+    font-style: normal;
+    font-weight: normal;
+    -webkit-font-smoothing: antialiased;
+    text-align: center;
+    cursor: pointer;
+}
+
+.flipbook-first-arrow {
+    display: block !important;
+    position: absolute !important;
+    top: 50%;
+    speak: none;
+    left: 0;
+    font-style: normal;
+    font-weight: normal;
+    -webkit-font-smoothing: antialiased;
+    text-align: center;
+    cursor: pointer;
+}
+
+.flipbook-last-arrow {
+    display: block !important;
+    position: absolute !important;
+    top: 50%;
+    speak: none;
+    right: 0;
+    font-style: normal;
+    font-weight: normal;
+    -webkit-font-smoothing: antialiased;
+    text-align: center;
+    cursor: pointer;
+}
+
+.flipbook-currentPageHolder {
+    position: relative;
+    z-index: 3;
+    pointer-events: auto;
+    display: inline-block;
+    user-select: none;
+}
+
+.flipbook-floating{
+    background:rgba(0,0,0,.3);
+    color: #FFF;
+    position: absolute;
+}
+
+.flipbook-floating span{
+    color: #FFF;
+}
+
+.flipbook-floating span:hover{
+    color: #FFF;
+}
+
+.flipbook-currentPageHolder form{
+    position: absolute !important;
+    top: 0;
+}
+
+.flipbook-currentPageNumber {
+    /* font-weight: bold !important; */
+    border-radius: 15px !important;
+    /*     color: rgba(255, 255, 255, 0.72); */
+    padding: 5px 12px !important;
+    /*     background-color: rgba(0, 0, 0, 0.4); */
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: 14px;
+}
+
+
+
+
+/*.flipbook-menu-title {
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: 16px;
+    text-align: center;
+    display: block;
+    padding: 10px 0;
+    width: 100%;
+}*/
+
+.flipbook-currentPageInput {
+    position: absolute !important;
+    line-height: 14px !important;
+    background: none !important;
+    border: none !important;
+    font-size: 14px !important;
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif !important;
+    /* font-weight: bold !important; */
+    text-align: center !important;
+    /* color: rgba(255, 255, 255, 0.72) !important; */
+    height: 26px !important;
+    top: 0 !Important;
+    left: 0 !important;
+    border: 2px solid rgba(128,128,128,.5);
+}
+
+.flipbook-currentPageInput:focus {
+    /* outline: 0 !important; */
+    outline: 2px solid #88888885;
+}
+
+.flipbook-color-transparent {
+    color: transparent!important;
+}
+
+.flipbook-browser-fullscreen {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 999999 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+
+
+/*
+.flipbook-totalPages {
+    background: none;  box-shadow: none;
+    position: absolute !important;
+    padding-left: 3em !important;
+    border: none !important;
+    width: 3em !important;
+    
+    font-size: 1.2em !important;
+    font-family: 'Open Sans','Helvetica Neue', Arial, sans-serif;
+    
+    text-align: left !important;
+    line-height: 30px !important;
+    
+    z-index: 9999;
+    height: 35px;
+}*/
+
+.flipbook-totalPages {
+    box-shadow: none;
+    padding-left: 3em !important;
+    padding-right: 1em !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    border: none !important;
+    width: 3em !important;
+    font-size: 1em !important;
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+    text-align: left !important;
+    line-height: 30px !important;
+    /*z-index: 9999;*/
+    height: 35px;
+    /* opacity: .7 !important; */
+    pointer-events: none;
+}
+
+.flipbook-currentPage:focus {
+    outline: none;
+}
+
+.flipbook-menuBottom {
+    position: absolute;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+    pointer-events: none;
+    display:flex;
+    /* justify-content: space-between; */
+}
+
+.flipbook-menu-fixed{
+    left: 0;
+    right: 0;
+}
+
+.flipbook-menu-fixed .flipbook-menu{
+    align-items: center;
+}
+
+.flipbook-menu-center{
+    justify-content:center;
+    align-items: center;
+    /* margin-left: auto; */
+}
+
+.flipbook-menu-right{
+    justify-content: flex-end;
+    align-self: center;
+    flex: 1;
+  display: flex;
+  min-width: -webkit-min-content; /* Workaround to Chrome bug */
+    /* margin-left: auto; */
+}
+
+.flipbook-menu-left{
+    justify-content: flex-start;
+    align-self: center;
+    flex: 1;
+  display: flex;
+  min-width: -webkit-min-content; /* Workaround to Chrome bug */
+}
+
+
+
+.flipbook-menu-floating{
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+    left: 50%;
+    transform: translate(-50%, 0);
+    min-width: fit-content;
+    box-shadow: 0 0 10px rgba(0,0,0,.1);
+    border-radius: 2px;
+}
+
+.flipbook-menuTop {
+    position: absolute;
+    top: 0;
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+}
+
+.flipbook-menuWrapper:hover {
+    opacity: 1;
+}
+
+.flipbook-menu {
+    position: relative;
+    text-align: center;
+    display: flex;
+}
+
+.flipbook-menu-btn {
+    user-select: none;
+    display: inline;
+    cursor: pointer;
+    background: none;
+    transition: : all .1s ease-out;
+    -webkit-transition: all .1s ease-out;
+    -moz-transition: all .1s ease-out;
+    -o-transition: all .1s ease-out;
+}
+
+.flipbook-thumbHolder {
+    bottom: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 9;
+    width: 250px;
+}
+
+
+.flipbook-thumbsWrapper {
+    bottom: 0;
+    position: absolute;
+    left: 0;
+    top: 90px;
+    overflow: hidden;
+    padding-top: 20px;
+}
+
+
+
+.flipbook-thumbsScroller {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    text-align: center;
+    min-width: 250px;
+    padding-bottom: 20px;
+}
+
+.flipbook-thumb {
+    margin: 0px auto 30px;
+    cursor: pointer;
+    position: relative;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(116, 116, 116, .3);
+}
+
+.flipbook-empty-thumb {
+    display: inline-block;
+    position: absolute;
+    background: rgb(255, 0, 0);
+}
+
+.flipbook-thumb-num {
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    /* font-weight: bold; */
+    line-height: 14px;
+    user-select: none;
+    /* background: rgba(0, 0, 0, 0.39); */
+    /* padding: 10px; */
+    position: relative;
+    top: 5px;
+}
+
+.flipbook-thumb img {
+    /* border: 1px solid rgba(134, 134, 134, 0.33); */
+    display: inline-block;
+    /* margin: 0 2px 7px 0; */
+    -moz-box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+    -ms-box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+    /* -webkit-box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2); */
+    /* box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2); */
+}
+
+.flipbook-toc {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    top: 50px;
+    bottom: 0;
+    overflow:  hidden;
+    width: 100%;
+}
+
+.flipbook-tocHolder {
+    position: absolute;
+    top: 0;
+    width: 250px;
+    bottom: 0;
+    z-index: 9;
+}
+
+.flipbook-tocItem {
+    display: block;
+    /* padding: 10px 20px; */
+    /* text-align: justify; */
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+    /* font-family: "Roboto Condensed", "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", sans-serif;  font-weight: 300;*/
+    /*     border-top: solid 1px rgba(135, 135, 135, 0.22); */
+    /* border-bottom: solid 1px rgba(0,0,0,.3); */
+}
+
+.flipbook-tocItem .title{
+    display: inline-block;
+    /* width: 170px; */
+}
+
+.flipbook-tocItem .title:hover{
+    text-decoration: underline;
+}
+
+.flipbook-tocItem:hover {
+/*    background: rgba(128, 128, 128, .2) */
+}
+
+.flipbook-tocItem .right {
+    float: right;
+}
+
+.flipbook-tocTitle {
+    display: block;
+    padding: 20px 0;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.flipbook-bmHolder {
+    position: absolute;
+    top: 0;
+    width: 250px;
+    bottom: 0;
+    transition: : all .3s ease-out;
+    -webkit-transition: all .3s ease-out;
+    /* Chrome 1-25, Safari 3.2+ */
+    -moz-transition: all .3s ease-out;
+    /* Firefox 4-15 */
+    -o-transition: all .3s ease-out;
+    /* Opera 10.50
+    transition: all .3s ease-out;  /* Chrome 26, Firefox 16+, IE 10+, Opera 12.50+ */
+    /* margin: 20px; */
+    /* pointer-events: none; */
+    /* background: #000; */
+    z-index: 9;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.16), 0 0 6px rgba(0, 0, 0, 0.23);
+}
+
+.flipbook-searchHolder {
+    position: absolute;
+    top: 0;
+    width: 250px;
+    bottom: 0;
+    transition: : all .3s ease-out;
+    -webkit-transition: all .3s ease-out;
+    /* Chrome 1-25, Safari 3.2+ */
+    -moz-transition: all .3s ease-out;
+    /* Firefox 4-15 */
+    -o-transition: all .3s ease-out;
+    /* Opera 10.50
+    transition: all .3s ease-out;  /* Chrome 26, Firefox 16+, IE 10+, Opera 12.50+ */
+    /* margin: 20px; */
+    /* pointer-events: none; */
+    /* background: #000; */
+    z-index: 9;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.16), 0 0 6px rgba(0, 0, 0, 0.23);
+}
+
+
+
+.flipbook-findbar input {
+    width: 230px;
+    padding: 5px;
+    margin: 0px 10px;
+    font-size: 14px;
+}
+
+.flipbook-findbar input:focus {
+    /*    outline:2px solid #bfbfbf; */
+}
+
+.flipbook-find-info {
+    padding-left: 15px;
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+
+.invisible {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.transition {
+    -webkit-transition: all .3s ease-out;
+    /* Chrome 1-25, Safari 3.2+ */
+    -moz-transition: all .3s ease-out;
+    /* Firefox 4-15 */
+    -o-transition: all .3s ease-out;
+    /* Opera 10.50*/
+    transition: all .3s ease-out;
+    /* Chrome 26, Firefox 16+, IE 10+, Opera 12.50+ */
+}
+
+.flipbook-shareButtons {
+    width: 41px;
+    position: absolute;
+    /*right: 0;*/
+    /*top: 0;*/
+    bottom: 40px;
+    /*-webkit-box-shadow: 0px 0px 10px 1px rgba(0, 0, 0, .5);*/
+    /*box-shadow: 0px 0px 10px 1px rgba(0, 0, 0, .5);*/
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    /* Aligns Vertically - Remove for Horizontal Only */
+    /* Aligns Horizontally - Remove for Vertical Only  */
+    ;
+    /* padding: 10px 0; */
+    /*margin-right: 10px;*/
+    text-align: center;
+}
+
+.flipbook-shareBtn {
+    display: inline-block;
+    cursor: pointer;
+    /* margin-top: 10px; */
+    /* margin-bottom: 10px; */
+}
+
+.flipbook-share-email{
+    background-image: url("data:image/svg+xml,%3Csvg aria-hidden='true' focusable='false' data-prefix='fas' data-icon='at' class='svg-inline--fa fa-at fa-w-16' role='img' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='currentColor' d='M256 8C118.941 8 8 118.919 8 256c0 137.059 110.919 248 248 248 48.154 0 95.342-14.14 135.408-40.223 12.005-7.815 14.625-24.288 5.552-35.372l-10.177-12.433c-7.671-9.371-21.179-11.667-31.373-5.129C325.92 429.757 291.314 440 256 440c-101.458 0-184-82.542-184-184S154.542 72 256 72c100.139 0 184 57.619 184 160 0 38.786-21.093 79.742-58.17 83.693-17.349-.454-16.91-12.857-13.476-30.024l23.433-121.11C394.653 149.75 383.308 136 368.225 136h-44.981a13.518 13.518 0 0 0-13.432 11.993l-.01.092c-14.697-17.901-40.448-21.775-59.971-21.775-74.58 0-137.831 62.234-137.831 151.46 0 65.303 36.785 105.87 96 105.87 26.984 0 57.369-15.637 74.991-38.333 9.522 34.104 40.613 34.103 70.71 34.103C462.609 379.41 504 307.798 504 232 504 95.653 394.023 8 256 8zm-21.68 304.43c-22.249 0-36.07-15.623-36.07-40.771 0-44.993 30.779-72.729 58.63-72.729 22.292 0 35.601 15.241 35.601 40.77 0 45.061-33.875 72.73-58.161 72.73z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.flipbook-menu-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0, 0, 0, .7);
+    z-index: 999999;
+}
+
+
+
+
+/* img{
+    -webkit-transform: translateZ(0);
+    -moz-transform: translateZ(0);
+    -ms-transform: translateZ(0);
+    -o-transform: translateZ(0);
+    transform: translateZ(0);
+} */
+
+.flipbook-icon-fa {
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 12px;
+    padding-top: 12px;
+    width: 36px;
+    bottom: 0;
+    text-align: center;
+    pointer-events: auto;
+    box-sizing: initial;
+    display: inline-block;
+}
+
+.flipbook-icon-material {
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 8px;
+    padding-top: 8px;
+    
