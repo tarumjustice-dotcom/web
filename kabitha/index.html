@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KANTIN KABITA — Menu & Pemesanan Publik</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        obsidian: '#120C08',
+                        charcoal: '#1E140E',
+                        slateDark: '#2E1F16',
+                        amberGold: '#D97706',
+                        amberLight: '#F59E0B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #78350f35, transparent 45%),
+                        radial-gradient(circle at bottom left, #451a0350, transparent 45%),
+                        #120C08;
+            background-attachment: fixed;
+            color: #FAF3EB;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #120C08; }
+        ::-webkit-scrollbar-thumb { background: #3E2723; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5D4037; }
+        .glass-card {
+            background: rgba(30, 20, 14, 0.85);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(217, 119, 6, 0.18);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-600 selection:text-white">
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 glass-card border-b border-amber-950/80">
+        <div class="max-w-[1600px] mx-auto px-3 sm:px-5 lg:px-6 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-amber-800 flex items-center justify-center shadow-lg shadow-amber-950/60">
+                    <i class="ph-fill ph-coffee text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold tracking-wider text-sm sm:text-base text-amber-50">KANTIN KABITA</h1>
+                    <p class="text-[10px] text-amber-400/90 tracking-widest uppercase">Warung Kopi & Kantin</p>
+                </div>
+            </a>
+
+            <div class="flex items-center space-x-2">
+                <button type="button" onclick="syncMenusFromSheets()" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-medium bg-neutral-900 hover:bg-neutral-800 text-amber-300 border border-amber-900/60 flex items-center transition-all">
+                    <i class="ph ph-arrows-clockwise mr-1.5"></i> Sinkron Menu
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- ==================== KONTEN PUBLIK ==================== -->
+    <main id="top" class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-6">
+        <!-- Hero -->
+        <div class="rounded-2xl bg-gradient-to-r from-[#23150D] via-[#2C1A10] to-[#451A03]/80 border border-amber-900/50 p-6 sm:p-10 mb-8 relative overflow-hidden">
+            <div class="absolute right-0 top-0 -mr-10 -mt-10 w-64 h-64 bg-amber-600/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 max-w-xl">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-medium mb-4">
+                    Buka Setiap Hari • 08:00 - 23:00 WIB
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-amber-50 tracking-tight mb-3">
+                    Seduhan Jujur, Ruang Nyaman Untuk Semua.
+                </h2>
+                <p class="text-amber-100/75 text-sm sm:text-base mb-6">
+                    Pilih menu favorit Anda, bayar fleksibel (Cash, QRIS DANA Bisnis, atau Hutang khusus pelanggan tetap), dan pesan langsung via WhatsApp.
+                </p>
+                <a href="#menu-katalog" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-800 hover:from-amber-500 hover:to-amber-700 text-white text-sm font-semibold transition-all shadow-lg shadow-amber-950/50">
+                    Lihat Menu <i class="ph ph-arrow-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+
+        <div id="menu-katalog" class="flex flex-col lg:flex-row gap-8">
+            <!-- Katalog Menu (2 Kolom) -->
+            <div class="flex-1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <h3 class="text-lg font-semibold text-amber-50 shrink-0">Daftar Menu</h3>
+                    <div class="w-full sm:w-72">
+                        <select id="public-category-filters" onchange="filterPublicMenu(this.value)" class="w-full bg-[#1E140E] border border-amber-900/70 hover:border-amber-500/60 text-amber-50 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-500 transition-all cursor-pointer">
+                            <option value="Semua">Pilih menu yang mau ditampilkan</option>
+                            <option value="Mie Rebus">Mie Rebus</option>
+                            <option value="Mie Goreng">Mie Goreng</option>
+                            <option value="Makanan">Makanan</option>
+                            <option value="Camilan">Camilan</option>
+                            <option value="Kopi Panas">Kopi Panas</option>
+                            <option value="Es Kopi">Es Kopi</option>
+                            <option value="Minuman Panas">Minuman Panas</option>
+                            <option value="Minuman Dingin">Minuman Dingin</option>
+                            <option value="Juice">Juice</option>
+                            <option value="Minuman Botol">Minuman Botol</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="public-menu-grid" class="grid grid-cols-2 gap-2.5 sm:gap-4"></div>
+            </div>
+
+            <!-- Keranjang & Checkout WhatsApp -->
+            <div class="w-full lg:w-96">
+                <div class="glass-card rounded-2xl p-5 sticky top-24 border border-neutral-800">
+                    <div class="flex items-center justify-between pb-4 border-b border-neutral-800 mb-4">
+                        <h3 class="font-semibold text-white flex items-center">
+                            <i class="ph ph-shopping-bag mr-2 text-amber-500"></i> Pesanan Anda
+                        </h3>
+                        <span id="public-cart-count" class="px-2 py-0.5 rounded-md bg-neutral-800 text-xs text-neutral-300">0 item</span>
+                    </div>
+
+                    <div id="public-cart-items" class="space-y-3 max-h-64 overflow-y-auto mb-4 pr-1">
+                        <p class="text-sm text-neutral-500 text-center py-6">Keranjang masih kosong</p>
+                    </div>
+
+                    <div class="space-y-3 pt-4 border-t border-neutral-800 mb-5">
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Nama Pemesan / Gedung / Meja</label>
+                            <input type="text" id="pub-customer-name" list="customer-suggestions" placeholder="Contoh: Gedung Utama Lantai 1" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                            <datalist id="customer-suggestions">
+                                <option value="Gedung Utama Lantai 1">
+                                <option value="Gedung Utama Lantai 2">
+                                <option value="Gedung Narkoba">
+                            </datalist>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-neutral-400 mb-1">Metode Pembayaran</label>
+                            <select id="pub-payment-method" onchange="togglePublicQrisBox()" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                                <option value="Cash">Cash / Tunai</option>
+                                <option value="QRIS">QRIS</option>
+                                <option value="Hutang">Hutang (Khusus Pelanggan Tetap)</option>
+                            </select>
+                        </div>
+
+                        <!-- Box QRIS DANA Bisnis -->
+                        <div id="pub-qris-box" class="hidden rounded-xl bg-neutral-950 border border-amber-600/40 p-3 text-center">
+                            <p class="text-[11px] font-semibold text-amber-300">Warkop Kabita • DANA Bisnis</p>
+                            <p class="text-[10px] text-neutral-400 mb-2">NMID: ID1025458418411</p>
+                            <div class="bg-white p-2 rounded-xl inline-block mx-auto">
+                                <img src="qris-dana.jpg" alt="QRIS Warkop Kabita" onerror="this.onerror=null;this.src='https://placehold.co/220x220/ffffff/120C08?text=QRIS+Warkop+Kabita%0AID1025458418411';" class="w-40 h-40 object-contain rounded-lg">
+                            </div>
+                            <p id="pub-qris-amount" class="text-xs font-bold text-amber-400 mt-2">Nominal: Rp 0</p>
+                            <button type="button" onclick="openQrisModal()" class="mt-2 text-[11px] text-amber-300 underline hover:text-amber-200">Perbesar QRIS</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm text-amber-200/70">Total Bayar</span>
+                        <span id="public-cart-total" class="text-xl font-bold text-amber-400">Rp 0</span>
+                    </div>
+
+                    <button type="button" onclick="checkoutWhatsApp()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-600 to-amber-800 hover:from-amber-500 hover:to-amber-700 text-white font-semibold text-sm flex items-center justify-center transition-all shadow-lg shadow-amber-950/40">
+                        <i class="ph-fill ph-whatsapp-logo text-lg mr-2"></i> Order via WhatsApp
+                    </button>
+                    <p class="text-[11px] text-neutral-500 text-center mt-2">Terhubung langsung ke WA 0813-2443-2829</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== MODAL QRIS ==================== -->
+    <div id="qris-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-sm rounded-2xl p-6 border border-amber-700/50 text-center">
+            <h3 class="text-lg font-bold text-amber-50">Warkop Kabita</h3>
+            <p class="text-xs text-amber-300/90 mb-3">NMID: ID1025458418411 • DANA Bisnis</p>
+            <div class="bg-white p-3 rounded-2xl inline-block mx-auto mb-3">
+                <img src="qris-dana.jpg" alt="QRIS Warkop Kabita" onerror="this.onerror=null;this.src='https://placehold.co/300x300/ffffff/120C08?text=QRIS+Warkop+Kabita%0AID1025458418411';" class="w-60 h-60 object-contain rounded-xl">
+            </div>
+            <p id="modal-qris-amount" class="text-base font-bold text-amber-400 mb-4">Total: Rp 0</p>
+            <button type="button" onclick="closeQrisModal()" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm">Tutup</button>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-neutral-900 py-6 text-center text-xs text-neutral-600 mt-auto">
+        &copy; 2026 Kantin Kabita. Semua transaksi tercatat otomatis.
+    </footer>
+
+    <script>
+        const WA_NUMBER = '6281324432829';
+
+        const defaultMenus = [
+            { id: 1, name: 'Indomie Ayam Bawang + Telur', cat: 'Mie Rebus', price: 12000, stock: 50 },
+            { id: 25, name: 'Indomie Kari Ayam + Telur', cat: 'Mie Rebus', price: 12000, stock: 50 },
+            { id: 26, name: 'Indomie Soto Mie + Telur', cat: 'Mie Rebus', price: 12000, stock: 50 },
+            { id: 27, name: 'Sarimi Ayam Bawang + Telur', cat: 'Mie Rebus', price: 12000, stock: 50 },
+            { id: 2, name: 'Indomie Goreng + Telur', cat: 'Mie Goreng', price: 14000, stock: 50 },
+            { id: 28, name: 'Telur', cat: 'Toping', price: 3000, stock: 50 },
+            { id: 3, name: 'Aneka Kopi', cat: 'Kopi Panas', price: 5000, stock: 50 },
+            { id: 4, name: 'Cappucino Panas', cat: 'Kopi Panas', price: 5000, stock: 40 },
+            { id: 5, name: 'Cappucino Es', cat: 'Es Kopi', price: 6000, stock: 40 },
+            { id: 6, name: 'Aqua Gede (GD)', cat: 'Minuman Botol', price: 7000, stock: 30 },
+            { id: 7, name: 'Aqua Tanggung', cat: 'Minuman Botol', price: 5000, stock: 30 },
+            { id: 8, name: 'Susu', cat: 'Minuman Panas', price: 5000, stock: 30 },
+            { id: 9, name: 'Energen', cat: 'Minuman Panas', price: 5000, stock: 30 },
+            { id: 10, name: 'Milo Panas', cat: 'Minuman Panas', price: 5000, stock: 30 },
+            { id: 11, name: 'Milo Es', cat: 'Minuman Dingin', price: 6000, stock: 30 },
+            { id: 12, name: 'Chocolatos Panas', cat: 'Minuman Panas', price: 5000, stock: 30 },
+            { id: 13, name: 'Chocolatos Es', cat: 'Minuman Dingin', price: 6000, stock: 30 },
+            { id: 14, name: 'Teh Manis Panas', cat: 'Minuman Panas', price: 5000, stock: 50 },
+            { id: 15, name: 'Teh Manis Es', cat: 'Minuman Dingin', price: 5000, stock: 50 },
+            { id: 16, name: 'Jeruk Panas', cat: 'Minuman Panas', price: 7000, stock: 30 },
+            { id: 17, name: 'Jeruk Es', cat: 'Minuman Dingin', price: 8000, stock: 30 },
+            { id: 18, name: 'Estee', cat: 'Minuman Botol', price: 6000, stock: 25 },
+            { id: 19, name: 'Fanta', cat: 'Minuman Botol', price: 8000, stock: 25 },
+            { id: 20, name: 'Sprite', cat: 'Minuman Botol', price: 8000, stock: 25 },
+            { id: 21, name: 'Coca-Cola', cat: 'Minuman Botol', price: 8000, stock: 25 },
+            { id: 22, name: 'Jahe', cat: 'Minuman Panas', price: 7000, stock: 25 },
+            { id: 23, name: 'Susu Jahe', cat: 'Minuman Panas', price: 10000, stock: 25 },
+            { id: 24, name: 'Aneka Jus', cat: 'Juice', price: 15000, stock: 25 }
+        ];
+
+        const defaultCustomers = [
+            { id: 1, name: 'Umum (Walk-in)', phone: '-', type: 'Bukan Tetap', debt: 0 },
+            { id: 2, name: 'Gedung Utama Lantai 1', phone: '-', type: 'Tetap', debt: 0 },
+            { id: 3, name: 'Gedung Utama Lantai 2', phone: '-', type: 'Tetap', debt: 0 },
+            { id: 4, name: 'Gedung Narkoba', phone: '-', type: 'Tetap', debt: 0 }
+        ];
+
+        let state = {
+            menus: JSON.parse(localStorage.getItem('kabita_menus_v4')) || defaultMenus,
+            customers: JSON.parse(localStorage.getItem('kabita_customers_v2')) || defaultCustomers,
+            transactions: JSON.parse(localStorage.getItem('kh_transactions')) || [],
+            sheetsUrl: localStorage.getItem('kh_sheets_url') || '',
+            cart: [],
+            currentCategory: 'Semua'
+        };
+
+        const formatRp = (num) => 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error' ? 'bg-rose-950 border-rose-700 text-rose-200' : 'bg-neutral-900 border-amber-500/60 text-white';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-medium flex items-center space-x-2 transition-all duration-300 ${colors}`;
+            toast.innerHTML = `<i class="ph ${type === 'error' ? 'ph-warning-circle text-rose-400' : 'ph-check-circle text-amber-400'} text-base"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        function saveState() {
+            localStorage.setItem('kabita_menus_v4', JSON.stringify(state.menus));
+            localStorage.setItem('kabita_customers_v2', JSON.stringify(state.customers));
+            localStorage.setItem('kh_transactions', JSON.stringify(state.transactions));
+        }
+
+        function filterPublicMenu(cat) {
+            state.currentCategory = cat || 'Semua';
+            renderPublicMenu();
+        }
+
+        function renderPublicMenu() {
+            const grid = document.getElementById('public-menu-grid');
+            const list = state.currentCategory === 'Semua'
+                ? state.menus.filter(m => m.cat !== 'Toping')
+                : state.menus.filter(m => m.cat === state.currentCategory && m.cat !== 'Toping');
+
+            grid.innerHTML = list.map(m => `
+                <div class="glass-card rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between hover:border-amber-500/40 transition-all">
+                    <div>
+                        <div class="flex flex-row justify-between items-center gap-1 mb-1.5 sm:mb-2">
+                            <span class="truncate text-[9px] sm:text-[10px] px-1.5 sm:px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-400">${m.cat}</span>
+                            <span class="shrink-0 text-[9px] sm:text-[10px] ${m.stock > 0 ? 'text-emerald-400' : 'text-rose-400'}">${m.stock > 0 ? 'Tersedia ('+m.stock+')' : 'Habis'}</span>
+                        </div>
+                        <h4 class="font-semibold text-white text-xs sm:text-base leading-snug mb-1">${m.name}</h4>
+                        <p class="text-amber-500 font-bold text-xs sm:text-sm">${formatRp(m.price)}</p>
+                    </div>
+                    <button type="button" ${m.stock <= 0 ? 'disabled' : ''} onclick="addToCart(${m.id})" class="mt-2.5 sm:mt-4 w-full py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold transition-all ${m.stock > 0 ? 'bg-neutral-800 hover:bg-amber-600 text-white' : 'bg-neutral-900 text-neutral-600 cursor-not-allowed'}">
+                        + Tambah
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(id) {
+            const menu = state.menus.find(m => m.id === id);
+            if (!menu) return;
+            const ex = state.cart.find(c => c.id === id);
+            if (ex) ex.qty++;
+            else state.cart.push({ ...menu, qty: 1 });
+            renderCart();
+        }
+
+        function updateQty(id, delta) {
+            const idx = state.cart.findIndex(c => c.id === id);
+            if (idx > -1) {
+                state.cart[idx].qty += delta;
+                if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('public-cart-items');
+            const totalEl = document.getElementById('public-cart-total');
+            const countEl = document.getElementById('public-cart-count');
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `<p class="text-sm text-neutral-500 text-center py-6">Keranjang masih kosong</p>`;
+                totalEl.innerText = 'Rp 0';
+                countEl.innerText = '0 item';
+                document.getElementById('pub-qris-amount').innerText = 'Nominal: Rp 0';
+                document.getElementById('modal-qris-amount').innerText = 'Total: Rp 0';
+                return;
+            }
+
+            let total = 0, count = 0;
+            container.innerHTML = state.cart.map(item => {
+                total += item.price * item.qty;
+                count += item.qty;
+                return `
+                    <div class="flex items-center justify-between bg-neutral-900/80 p-2.5 rounded-xl border border-neutral-800">
+                        <div class="flex-1 min-w-0 pr-2">
+                            <p class="text-xs font-medium text-white truncate">${item.name}</p>
+                            <p class="text-[11px] text-amber-500">${formatRp(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button type="button" onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-neutral-800 text-white text-xs">-</button>
+                            <span class="text-xs font-medium w-4 text-center">${item.qty}</span>
+                            <button type="button" onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-neutral-800 text-white text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.innerText = formatRp(total);
+            countEl.innerText = count + ' item';
+            document.getElementById('pub-qris-amount').innerText = 'Nominal: ' + formatRp(total);
+            document.getElementById('modal-qris-amount').innerText = 'Total: ' + formatRp(total);
+        }
+
+        function togglePublicQrisBox() {
+            const method = document.getElementById('pub-payment-method').value;
+            const box = document.getElementById('pub-qris-box');
+            if (method === 'QRIS') {
+                box.classList.remove('hidden');
+                renderCart();
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function openQrisModal() {
+            document.getElementById('modal-qris-amount').innerText = 'Total: ' + document.getElementById('public-cart-total').innerText;
+            document.getElementById('qris-modal').classList.remove('hidden');
+        }
+        function closeQrisModal() { document.getElementById('qris-modal').classList.add('hidden'); }
+
+        async function syncMenusFromSheets() {
+            if (!state.sheetsUrl) {
+                renderPublicMenu();
+                showToast('Menu dimuat dari penyimpanan lokal');
+                return;
+            }
+            try {
+                const res = await fetch(`${state.sheetsUrl}?action=menu`);
+                const data = await res.json();
+                if (data && data.status === 'ok' && Array.isArray(data.menus) && data.menus.length > 0) {
+                    state.menus = data.menus.map(m => ({
+                        id: Number(m.id),
+                        name: String(m.name),
+                        cat: String(m.cat),
+                        price: Number(m.price),
+                        stock: Number(m.stock)
+                    }));
+                    saveState();
+                    renderPublicMenu();
+                    showToast('Menu tersinkronisasi dari Google Sheets');
+                }
+            } catch (_) {
+                showToast('Gagal sinkron Sheets, memakai data lokal', 'error');
+            }
+        }
+
+        function checkoutWhatsApp() {
+            if (state.cart.length === 0) {
+                showToast('Keranjang masih kosong!', 'error');
+                return;
+            }
+            const name = document.getElementById('pub-customer-name').value.trim() || 'Pelanggan Online';
+            const payment = document.getElementById('pub-payment-method').value;
+
+            let total = 0;
+            const itemsSummary = state.cart.map(i => {
+                total += i.price * i.qty;
+                return `${i.name}(${i.qty})`;
+            }).join(', ');
+
+            const itemsText = state.cart.map(i => `- ${i.name} (${i.qty}x) = ${formatRp(i.price * i.qty)}`).join('\n');
+
+            // Catat pemesan otomatis ke Data Pelanggan
+            let existingCust = state.customers.find(c => c.name.toLowerCase() === name.toLowerCase());
+            if (!existingCust) {
+                existingCust = { id: Date.now(), name, phone: '-', type: 'Bukan Tetap', debt: payment === 'Hutang' ? total : 0 };
+                state.customers.push(existingCust);
+            } else if (payment === 'Hutang') {
+                existingCust.debt = Number(existingCust.debt || 0) + total;
+            }
+
+            // Kurangi stok lokal
+            state.cart.forEach(c => {
+                const m = state.menus.find(menu => menu.id === c.id);
+                if (m) m.stock = Math.max(0, m.stock - c.qty);
+            });
+
+            // Catat transaksi berstatus Diproses
+            const newTx = {
+                id: 'WA-' + Date.now().toString().slice(-5),
+                time: new Date().toLocaleString('id-ID'),
+                customer: existingCust.name,
+                items: itemsSummary,
+                method: payment,
+                total,
+                status: 'Diproses'
+            };
+            state.transactions.unshift(newTx);
+
+            if (state.sheetsUrl) {
+                fetch(state.sheetsUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: 'TRANSAKSI', data: newTx })
+                }).catch(() => {});
+            }
+
+            state.cart = [];
+            saveState();
+            renderCart();
+            renderPublicMenu();
+            showToast(`Pesanan ${name} dicatat & dikirim ke WhatsApp!`);
+
+            const message = `Halo Kantin Kabita! Saya ingin pesan:\n\n${itemsText}\n\n*Total: ${formatRp(total)}*\nNama/Lokasi: ${name}\nPembayaran: ${payment}\nKode Order: ${newTx.id}`;
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        window.onload = () => {
+            renderPublicMenu();
+            if (state.sheetsUrl) syncMenusFromSheets();
+        };
+    </script>
+</body>
+</html>
